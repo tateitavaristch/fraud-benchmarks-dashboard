@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fraud-benchmarks-dashboard — benchmarks públicos de fraude de identidade</title>
+<meta name="description" content="Dashboard estático e dataset aberto dos benchmarks públicos dos relatórios Sumsub, cada número com fonte, ano e nota de método.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header>
+  <h1>Benchmarks públicos de fraude de identidade</h1>
+  <p class="sub">Os números dos relatórios públicos da Sumsub — taxa global, setores,
+  tipologias, regiões e países — em um dataset aberto e auditável. Cada número
+  carrega relatório, ano, link da fonte e nota de método.</p>
+  <p class="warn"><strong>Leia antes de citar:</strong> são dados da base de verificações
+  de um único fornecedor, não estatísticas nacionais. Participação em uma tipologia
+  não é probabilidade, e categorias mudam entre relatórios — nem tudo é comparável.</p>
+</header>
+
+<section id="kpis" aria-label="Destaques"></section>
+
+<section>
+  <h2>Série histórica — taxa global</h2>
+  <p class="hint">Fraude de identidade como % das verificações. Democratização até 2024,
+  estabilização em patamar alto em 2025.</p>
+  <div id="chart-global" class="chart"></div>
+</section>
+
+<section>
+  <h2>Explorar o dataset</h2>
+  <div class="filters">
+    <label>Categoria
+      <select id="f-categoria"></select>
+    </label>
+    <label>Ano de referência
+      <select id="f-ano"></select>
+    </label>
+    <label>Buscar dimensão ou métrica
+      <input id="f-busca" type="search" placeholder="ex.: deepfake, Brasil, dating">
+    </label>
+  </div>
+  <p id="count" class="hint"></p>
+  <div id="chart-explore" class="chart"></div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th>Métrica</th><th>Dimensão</th><th>Período</th><th>Valor</th>
+        <th>Fonte</th><th>Nota de método</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>Dados: relatórios públicos da Sumsub (fatos citados com atribuição; nenhum texto
+  ou gráfico copiado). Dataset em <code>data/benchmarks.csv</code> e
+  <code>data/benchmarks.json</code>. Código sob licença MIT; limites completos no README.</p>
+</footer>
+
+<script src="data/benchmarks.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
